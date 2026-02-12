@@ -6,7 +6,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -286,6 +286,44 @@ void USART3_IRQHandler(void)
   HAL_UART_IRQHandler(&huart3);
   /* USER CODE BEGIN USART3_IRQn 1 */
 
+  SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp] = USART3->RDR;
+  SUB_UART_buf_count_tmp++;
+
+  if(SUB_UART_buf_count_tmp > 2){
+	if((SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp-3] == 0x53) &&(SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp-2] == 0x54)
+			  &&(SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp-1] == 0x53))
+	{
+		  SUB_UART_State = 1;
+		  SUB_UART_buf_count = 2;
+		  SUB_UART_RX_buf[0] = SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp-3];
+		  SUB_UART_RX_buf[1] = SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp-2];
+
+	}
+  }
+
+  if(SUB_UART_State == 1){
+	  SUB_UART_RX_buf[SUB_UART_buf_count] = SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp-1];
+	  SUB_UART_buf_count++;
+
+	  if((SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp -2 ] == 0x45) &&(SUB_UART_RX_buf_tmp[SUB_UART_buf_count_tmp - 1] == 0x44)) {
+		  SUB_UART_Receive_complete = 1;
+		  SUB_UART_State = 0;
+		  SUB_UART_buf_count_tmp = 0;
+		  SUB_UART_buf_count_Save = SUB_UART_buf_count;
+		  SUB_UART_buf_count = 0;
+
+	  }
+  }
+
+  if(SUB_UART_buf_count > SUB_UART_buf_len -1){
+	  SUB_UART_State = 0;
+	  SUB_UART_buf_count = 0;
+	  SUB_UART_buf_count_tmp = 0;
+	  SUB_UART_Receive_complete = 0;
+	  for(int k=0;k<SUB_UART_buf_len;k++){
+		SUB_UART_RX_buf_tmp[k] = 0;
+	  }
+  }
   /* USER CODE END USART3_IRQn 1 */
 }
 

@@ -7,7 +7,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2026 STMicroelectronics.
+  * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -53,6 +53,136 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
+
+#define LED_On  1
+#define LED_Off 0
+
+#define Save_Num 5
+
+# define Sub_MCC_V_length      15
+
+# define Sub_MCC_R_length      17
+# define Sub_MCC_S_length      16
+
+extern uint8_t Key_input_Save[20][Save_Num];
+extern uint8_t Key_input_Sum[20];
+extern uint8_t Pre_Key_input[20];
+extern uint8_t Key_input[20];
+extern uint8_t Key_State;
+extern uint8_t Pre_Key_State;
+extern uint8_t LED_State[35];
+extern uint8_t LED_Pre_State[35];
+extern uint8_t LED_State_tmp[35];
+extern uint8_t UI_PUMP1_SW_MAN[6],UI_PUMP1_SW_STOP[6],UI_PUMP1_SW_AUTO[6];
+
+#define SUB_UART_buf_len 256
+extern uint8_t SUB_UART_TX_buf[SUB_UART_buf_len] ;
+extern uint8_t SUB_UART_RX_buf[SUB_UART_buf_len];
+extern uint8_t SUB_UART_Tx_buf_tmp[SUB_UART_buf_len];
+extern uint8_t SUB_UART_RX_buf_tmp[SUB_UART_buf_len];
+extern uint8_t SUB_UART_State ;					// Define reception start state
+extern int SUB_UART_buf_count;					// Save the length of received data after starting reception
+extern int SUB_UART_buf_count_tmp;				// Variable to store the length of the received data before initializing it when reception is completed
+extern uint8_t SUB_UART_Receive_complete;		// Variable indicating that reception has been completed
+extern int SUB_UART_buf_count_Save;
+
+void Buzzer_ON(void);
+
+void Read_Address(void);
+void Relay_board_Q(void);
+
+void Run_LED(uint16_t Staus);
+void Err_LED(uint16_t Staus);
+
+void PUMP1_AUTO_LED_ON(void);
+void PUMP1_AUTO_LED_OFF(void);
+void PUMP1_STOP_LED_ON(void);
+void PUMP1_STOP_LED_OFF(void);
+void PUMP1_MANUAL_LED_ON(void);
+void PUMP1_MANUAL_LED_OFF(void);
+void PUMP1_CHECK_LED_ON(void);
+void PUMP1_CHECK_LED_OFF(void);
+void PUMP1_PS_LED_ON(void);
+void PUMP1_PS_LED_OFF(void);
+
+void PUMP2_AUTO_LED_ON(void);
+void PUMP2_AUTO_LED_OFF(void);
+void PUMP2_STOP_LED_ON(void);
+void PUMP2_STOP_LED_OFF(void);
+void PUMP2_MANUAL_LED_ON(void);
+void PUMP2_MANUAL_LED_OFF(void);
+void PUMP2_CHECK_LED_ON(void);
+void PUMP2_CHECK_LED_OFF(void);
+void PUMP2_PS_LED_ON(void);
+void PUMP2_PS_LED_OFF(void);
+
+void PUMP3_AUTO_LED_ON(void);
+void PUMP3_AUTO_LED_OFF(void);
+void PUMP3_STOP_LED_ON(void);
+void PUMP3_STOP_LED_OFF(void);
+void PUMP3_MANUAL_LED_ON(void);
+void PUMP3_MANUAL_LED_OFF(void);
+void PUMP3_CHECK_LED_ON(void);
+void PUMP3_CHECK_LED_OFF(void);
+void PUMP3_PS_LED_ON(void);
+void PUMP3_PS_LED_OFF(void);
+
+void PUMP4_AUTO_LED_ON(void);
+void PUMP4_AUTO_LED_OFF(void);
+void PUMP4_STOP_LED_ON(void);
+void PUMP4_STOP_LED_OFF(void);
+void PUMP4_MANUAL_LED_ON(void);
+void PUMP4_MANUAL_LED_OFF(void);
+void PUMP4_CHECK_LED_ON(void);
+void PUMP4_CHECK_LED_OFF(void);
+void PUMP4_PS_LED_ON(void);
+void PUMP4_PS_LED_OFF(void);
+
+void PUMP5_AUTO_LED_ON(void);
+void PUMP5_AUTO_LED_OFF(void);
+void PUMP5_STOP_LED_ON(void);
+void PUMP5_STOP_LED_OFF(void);
+void PUMP5_MANUAL_LED_ON(void);
+void PUMP5_MANUAL_LED_OFF(void);
+void PUMP5_CHECK_LED_ON(void);
+void PUMP5_CHECK_LED_OFF(void);
+void PUMP5_PS_LED_ON(void);
+void PUMP5_PS_LED_OFF(void);
+
+void PUMP6_AUTO_LED_ON(void);
+void PUMP6_AUTO_LED_OFF(void);
+void PUMP6_STOP_LED_ON(void);
+void PUMP6_STOP_LED_OFF(void);
+void PUMP6_MANUAL_LED_ON(void);
+void PUMP6_MANUAL_LED_OFF(void);
+void PUMP6_CHECK_LED_ON(void);
+void PUMP6_CHECK_LED_OFF(void);
+void PUMP6_PS_LED_ON(void);
+void PUMP6_PS_LED_OFF(void);
+
+void SW_LOCK_ON_LED_ON(void);
+void SW_LOCK_ON_LED_OFF(void);
+void SW_LOCK_OFF_LED_ON(void);
+void SW_LOCK_OFF_LED_OFF(void);
+
+void All_LED_ON(void);
+void All_LED_OFF(void);
+void LED_Test(void);
+
+void LedToMode(void);
+void ModeToLED(void);
+
+void Read_Key(uint8_t Number);
+void Key_Run_Check(int Key_number);
+void Check_Sw_Single(uint8_t Number);
+void Set_SW_Columm(uint8_t Number);
+void Read_Pump_Dip(void);
+
+void SW_Com(void);
+void SUB_Com_SW_Q(void);
+void SUB_Com_SW_S(void);
+void SUB_Com_SW_V(void);
+void SUB_Check(int Wtime);
 
 /* USER CODE END EFP */
 
